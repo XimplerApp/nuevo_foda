@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FODA Next - Diagnóstico Estratégico</title>
+  <meta name="description" content="Nueva versión moderna del diagnóstico FODA, construida sin credenciales ni conexión al sistema anterior." />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Navegación principal">
+      <div class="brand">
+        <span class="brand-mark">F</span>
+        <div>
+          <strong>FODA Next</strong>
+          <small>Diagnóstico Estratégico</small>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="nav-item is-active" data-view="dashboard">Dashboard</button>
+        <button class="nav-item" data-view="diagnostic">Nuevo diagnóstico</button>
+        <button class="nav-item" data-view="results">Resultados</button>
+        <button class="nav-item" data-view="catalog">Catálogo</button>
+      </nav>
+      <div class="sidebar-note">
+        <strong>Modo seguro</strong>
+        <span>Sin credenciales reales, sin conexión al sistema anterior.</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Nueva generación FODA</p>
+          <h1 id="pageTitle">Dashboard estratégico</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost" id="btnExportJson">Exportar JSON</button>
+          <button class="btn btn-primary" id="btnNewDiagnostic">Nuevo diagnóstico</button>
+        </div>
+      </header>
+
+      <section class="view is-visible" id="view-dashboard" aria-labelledby="pageTitle">
+        <div class="hero-card">
+          <div>
+            <p class="eyebrow">Fase 1-4 / base paralela</p>
+            <h2>Diagnóstico FODA ejecutivo, moderno y migrable</h2>
+            <p>Esta versión rescata la lógica clave del sistema anterior: conceptos internos/externos, escala -5 a +5, prioridad 0-3, avance mínimo de 85%, cálculo de ideal/real/aprovechamiento/desviación y clasificación FODA.</p>
+          </div>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" id="btnStartHero">Iniciar diagnóstico</button>
+            <button class="btn btn-soft btn-lg" data-view="catalog">Ver catálogo</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="dashboardKpis"></div>
+
+        <div class="panel two-cols">
+          <div>
+            <h3>Ruta del nuevo producto</h3>
+            <div class="timeline">
+              <div><span>1</span><strong>UX moderna</strong><small>Dashboard, wizard, tarjetas, navegación simple.</small></div>
+              <div><span>2</span><strong>Motor FODA</strong><small>Reglas y fórmulas separadas de la interfaz.</small></div>
+              <div><span>3</span><strong>Backend limpio</strong><small>API, modelo de datos, seguridad y sin secretos en código.</small></div>
+              <div><span>4</span><strong>Inteligencia ejecutiva</strong><small>Resultados, prioridades, reportes y seguimiento.</small></div>
+            </div>
+          </div>
+          <div class="glass-card">
+            <h3>Compatibilidad heredada</h3>
+            <ul class="checklist">
+              <li>Tipo 2 = factores internos.</li>
+              <li>Tipo 1 = factores externos.</li>
+              <li>Valor de concepto: -5 a +5.</li>
+              <li>Prioridad: nula, baja, media, alta.</li>
+              <li>Finalización con 85% o más de conceptos respondidos.</li>
+              <li>Reporte por área, rubro, matriz FODA y acciones críticas.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-diagnostic">
+        <div class="wizard">
+          <div class="steps" aria-label="Pasos del diagnóstico">
+            <button class="step is-active" data-step="setup"><span>1</span>Configurar</button>
+            <button class="step" data-step="evaluate"><span>2</span>Evaluar</button>
+            <button class="step" data-step="review"><span>3</span>Revisar</button>
+          </div>
+
+          <div class="panel step-panel is-visible" id="step-setup">
+            <h2>Configurar diagnóstico</h2>
+            <p class="muted">Se crea un diagnóstico local de prueba. Cuando se conecte el backend, este flujo guardará en API y base de datos nueva.</p>
+            <div class="form-grid">
+              <label>Nombre del diagnóstico
+                <input id="diagnosticName" type="text" placeholder="Ej. FODA Comercial Q3" />
+              </label>
+              <label>Empresa / unidad
+                <input id="companyName" type="text" placeholder="Ej. Grupo / sucursal / área" />
+              </label>
+              <label>Sector
+                <select id="sectorSelect"></select>
+              </label>
+              <label>Responsable
+                <input id="ownerName" type="text" placeholder="Responsable del análisis" />
+              </label>
+            </div>
+            <div class="footer-actions">
+              <button class="btn btn-primary" id="btnCreateDiagnostic">Crear y evaluar</button>
+            </div>
+          </div>
+
+          <div class="panel step-panel" id="step-evaluate">
+            <div class="evaluation-header">
+              <div>
+                <h2>Evaluación guiada</h2>
+                <p class="muted">Evalúa cada concepto con valor estratégico y prioridad. El valor determina F/D/O/A; la prioridad pondera impacto ejecutivo.</p>
+              </div>
+              <div class="progress-card">
+                <span id="progressLabel">0%</span>
+                <div class="bar"><i id="progressBar"></i></div>
+                <small id="answeredLabel">0 de 0 respondidos</small>
+              </div>
+            </div>
+
+            <div class="segmented">
+              <button class="is-selected" data-kind="internal">Internos</button>
+              <button data-kind="external">Externos</button>
+            </div>
+            <div class="area-tabs" id="areaTabs"></div>
+            <div class="questions" id="questionList"></div>
+            <div class="sticky-actions">
+              <button class="btn btn-soft" id="btnSaveProgress">Guardar avance</button>
+              <button class="btn btn-primary" id="btnGoReview">Revisar faltantes</button>
+            </div>
+          </div>
+
+          <div class="panel step-panel" id="step-review">
+            <h2>Revisión antes de finalizar</h2>
+            <p class="muted">El sistema anterior mostraba el cierre con 85% o más de avance. Aquí se conserva esa regla y se muestra qué falta antes de finalizar.</p>
+            <div class="review-grid">
+              <div class="review-box">
+                <strong id="reviewProgress">0%</strong>
+                <span>Avance general</span>
+              </div>
+              <div class="review-box">
+                <strong id="reviewMissing">0</strong>
+                <span>Conceptos pendientes</span>
+              </div>
+              <div class="review-box">
+                <strong id="reviewStatus">No listo</strong>
+                <span>Estado</span>
+              </div>
+            </div>
+            <div id="missingList" class="missing-list"></div>
+            <div class="footer-actions">
+              <button class="btn btn-soft" data-step="evaluate">Volver a evaluar</button>
+              <button class="btn btn-primary" id="btnFinishDiagnostic">Finalizar y ver resultados</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-results">
+        <div class="results-header panel">
+          <div>
+            <p class="eyebrow">Resultados ejecutivos</p>
+            <h2 id="resultsTitle">Sin diagnóstico finalizado</h2>
+            <p class="muted" id="resultsSubtitle">Crea un diagnóstico y finalízalo para ver esta sección.</p>
+          </div>
+          <div class="topbar-actions">
+            <button class="btn btn-soft" id="btnPrintReport">Imprimir / PDF</button>
+            <button class="btn btn-primary" id="btnDuplicateDiagnostic">Duplicar diagnóstico</button>
+          </div>
+        </div>
+        <div id="resultsContent"></div>
+      </section>
+
+      <section class="view" id="view-catalog">
+        <div class="panel">
+          <div class="split-title">
+            <div>
+              <h2>Catálogo de conceptos</h2>
+              <p class="muted">La versión anterior cargaba conceptos desde BD. Este nuevo sistema deja el catálogo como dato editable/importable.</p>
+            </div>
+            <button class="btn btn-soft" id="btnResetCatalog">Restaurar catálogo muestra</button>
+          </div>
+          <div class="import-box">
+            <div>
+              <strong>Importar conceptos reales</strong>
+              <p>Usa la plantilla CSV incluida en el paquete. No se necesita tocar credenciales del sistema viejo; basta exportar los conceptos desde la BD actual y cargarlos aquí.</p>
+            </div>
+            <label class="file-btn">Seleccionar CSV
+              <input id="catalogFile" type="file" accept=".csv,text/csv" />
+            </label>
+          </div>
+          <div class="catalog-summary" id="catalogSummary"></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Tipo</th><th>Área</th><th>Rubro</th><th>Concepto</th></tr></thead>
+              <tbody id="catalogTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./assets/catalog.sample.js"></script>
+  <script src="./assets/analysis.js"></script>
+  <script src="./assets/app.js"></script>
+</body>
+</html>
